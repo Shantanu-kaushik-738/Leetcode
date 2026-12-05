@@ -8,52 +8,48 @@
  *     ListNode(int x, ListNode *next) : val(x), next(next) {}
  * };
  */
+
 class Solution {
-private:
+public:
     ListNode* rev(ListNode* head) {
-        ListNode* prev = NULL;
-        ListNode* curr = head;
-        while (curr) {
-            ListNode* next = curr->next;
-            curr->next = prev;
-            prev = curr;
-            curr = next;
+        ListNode* pre = nullptr;
+        ListNode* cur = head;
+
+        while (cur) {
+            ListNode* next = cur->next;
+            cur->next = pre;
+
+            pre = cur;
+            cur = next;
         }
-        return prev;
+        return pre;
     }
 
-    ListNode* findk(ListNode* temp, int k) {
-        while (temp && --k) {
-            temp = temp->next;
-        }
+    ListNode* kth(ListNode* head, int k) {
+        ListNode* temp = head;
+        while (temp && --k) temp = temp->next;
         return temp;
     }
 
-public:
     ListNode* reverseKGroup(ListNode* head, int k) {
         ListNode* temp = head;
-        ListNode* prev = NULL;
-
+        ListNode* pre = nullptr;
         while (temp) {
-            ListNode* kth = findk(temp, k);
-            if (kth == NULL) {
-                if (prev) {
-                    prev->next = temp;
-                }
+            ListNode* kn = kth(temp, k);
+            if (!kn) {
+                if (pre) pre->next = temp;
                 break;
             }
-            ListNode* next = kth->next;
-            kth->next = NULL;
 
-            ListNode* nhead = rev(temp);
-            if (temp == head) {
-                head = nhead;
-            } else {
-                prev->next = nhead;
-            }
+            ListNode* knext = kn->next;
+            kn->next = nullptr;
+            rev(temp);
 
-            prev = temp;
-            temp = next;
+            if (temp == head) head = kn;
+            else pre->next = kn;
+
+            pre = temp;
+            temp = knext;
         }
         return head;
     }
