@@ -11,21 +11,23 @@
 
 class Solution {
 public:
-    ListNode* mergeKLists(vector<ListNode*>& lists) {
+    ListNode* mergeKLists(vector<ListNode*> &list) {
+        // your code goes here
         priority_queue<pair<int, ListNode*>, vector<pair<int, ListNode*>>, greater<pair<int, ListNode*>>> pq; // min heap
-        for (auto& i : lists) {
-            if (i) pq.push({i->val, i});
-        }
 
+        for (int i = 0; i < list.size(); i++) 
+            if (list[i]) pq.push({list[i]->val, list[i]});
+        
         ListNode* dummy = new ListNode(-1);
         ListNode* temp = dummy;
 
-        while (!pq.empty()) {
-            auto p = pq.top();
-            temp->next = p.second;
+        while (pq.size()) {
+            auto i = pq.top();
             pq.pop();
 
-            if (p.second->next) pq.push({p.second->next->val, p.second->next});
+            if (i.second->next) 
+                pq.push({i.second->next->val, i.second->next});
+            temp->next = i.second;
             temp = temp->next;
         }
         return dummy->next;
