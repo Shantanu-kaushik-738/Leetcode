@@ -1,25 +1,21 @@
 class Solution {
 public:
-    unordered_map<char, string> mp;
+    void f(int i, string cur, string& s, unordered_map<char, string>& mp, vector<string>& ans) {
+        if (i == ssize(s)) { ans.push_back(cur); return; }
 
-    void helper(int i, string digits, string s, vector<string>& res) {
-        if (i == digits.length()) {
-            res.push_back(s);
-            return;
-        }
-
-        char c = digits[i];
+        auto c = s[i];
         string str = mp[c];
 
-        for (int j = 0; j < str.length(); j++) {
-            s.push_back(str[j]);
-            helper(i + 1, digits, s, res);
-            s.pop_back();
+        for (int j = 0; j < ssize(str); j++) {
+            cur.push_back(str[j]);
+            f(i + 1, cur, s, mp, ans);
+            cur.pop_back();
         }
     }
 
-    vector<string> letterCombinations(string digits) {
-        vector<string> res;
+    vector<string> letterCombinations(string s) {
+        unordered_map<char, string> mp;
+        vector<string> ans;
 
         mp['2'] = "abc";
         mp['3'] = "def";
@@ -30,7 +26,7 @@ public:
         mp['8'] = "tuv";
         mp['9'] = "wxyz";
 
-        helper(0, digits, "", res);
-        return res;
+        f(0, "", s, mp, ans);
+        return ans;
     }
 };
