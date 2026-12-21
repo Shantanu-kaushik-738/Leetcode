@@ -1,6 +1,6 @@
 class Solution {
 public:
     bool squareIsWhite(string c) {
-        return (c[0] + c[1]) % 2;
+        return ((c[0] - 'a') + (c[1] - '0')) % 2 == 0;
     }
 };
