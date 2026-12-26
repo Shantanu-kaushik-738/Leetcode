@@ -1,20 +1,17 @@
 class Solution {
 public:
-    vector<vector<int>> insert(vector<vector<int>>& inter, vector<int>& newi) {
-        vector<vector<int>> res;
-        int i = 0;
-        int n = inter.size();
+    vector<vector<int>> insert(vector<vector<int>>& in, vector<int>& ni) {
+        vector<vector<int>> ans;
+        int n = ssize(in), i = 0;
 
-        while (i < n && inter[i][1] < newi[0]) res.push_back(inter[i++]);
-
-        while (i < n && inter[i][0] <= newi[1]) {
-            newi[0] = min(newi[0], inter[i][0]);
-            newi[1] = max(newi[1], inter[i][1]);
+        while (i < n && in[i][1] < ni[0]) ans.push_back(in[i++]);
+        while (i < n && in[i][0] <= ni[1]) {
+            ni[0] = min(ni[0], in[i][0]);
+            ni[1] = max(ni[1], in[i][1]);
             i++;
         }
-        res.push_back(newi);
-        while (i < n) res.push_back(inter[i++]);
-
-        return res;
+        ans.push_back(ni);
+        while (i < n) ans.push_back(in[i++]);
+        return ans;
     }
 };
